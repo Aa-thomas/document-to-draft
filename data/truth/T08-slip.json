@@ -1,0 +1,52 @@
+{
+  "file": "T08-slip.pdf",
+  "transaction": "T08",
+  "expected_flags": [],
+  "trap_note": null,
+  "data": {
+    "doc_type": "packing_list",
+    "vendor_name": "Maple Ridge Packaging Co.",
+    "vendor_tax_id": null,
+    "doc_number": "MR-SLP-2260",
+    "doc_date": "2026-11-13",
+    "po_number": "4500-1108",
+    "currency": null,
+    "lines": [
+      {
+        "sku": "MR-501",
+        "description": "Corrugated box 12x12x12, bundle of 25",
+        "qty": 30,
+        "uom": "PK",
+        "unit_price": null,
+        "line_total": null
+      },
+      {
+        "sku": "MR-502",
+        "description": "Corrugated box 18x12x10, bundle of 25",
+        "qty": 30,
+        "uom": "PK",
+        "unit_price": null,
+        "line_total": null
+      },
+      {
+        "sku": "MR-610",
+        "description": "Void-fill kraft paper roll",
+        "qty": 6,
+        "uom": "RL",
+        "unit_price": null,
+        "line_total": null
+      },
+      {
+        "sku": "MR-801",
+        "description": "Edge protector 36in",
+        "qty": 250,
+        "uom": "EA",
+        "unit_price": null,
+        "line_total": null
+      }
+    ],
+    "subtotal": null,
+    "tax_amount": null,
+    "total": null
+  }
+}

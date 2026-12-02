@@ -1,0 +1,138 @@
+// Builds EVAL_REPORT.md, report/index.html (the eval report) and review/ (the review queue)
+// from out/eval-*.json and out/results-*.json. No model calls.
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const load = (f: string) => JSON.parse(fs.readFileSync(path.join(ROOT, "out", f), "utf8"));
+
+const RUNS = [
+  { label: "clean", name: "Digital PDFs", how: "PDF sent as-is (text layer present)" },
+  { label: "scan-pdf", name: "Office scans, first attempt", how: "Image-only PDF sent as-is" },
+  { label: "scan-img", name: "Office scans + 200 dpi render", how: "Page rendered at 200 dpi, sent as a high-detail image" },
+  { label: "scan-erp", name: "…+ POs from the ERP", how: "+ POs matched from the system of record, not from paper" },
+  { label: "scan-full", name: "…+ second read on flags", how: "+ flagged docs re-read by a stronger model (gpt-4.1)" },
+  { label: "fax-pdf", name: "Fax-quality, first attempt", how: "Image-only PDF sent as-is" },
+  { label: "fax-full", name: "Fax-quality, full pipeline", how: "200 dpi render + ERP POs + second read" },
+].filter((r) => fs.existsSync(path.join(ROOT, "out", `eval-${r.label}.json`)))
+  .map((r) => ({ ...r, e: load(`eval-${r.label}.json`) }));
+
+const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
+const usd = (x: number) => (x < 0.01 ? `${(x * 100).toFixed(3)}¢` : `$${x.toFixed(4)}`);
+const clean = RUNS.find((r) => r.label === "clean")!.e;
+const scanFull = RUNS.find((r) => r.label === "scan-full")?.e;
+
+// ---------- markdown ----------
+const rows = RUNS.map(({ name, e }) =>
+  `| ${name} | ${pct(e.field_accuracy)} (${e.fields_correct}/${e.fields_scored}) | ${e.traps_caught}/${e.traps} | ${e.trap_docs_auto_approved} | ${e.clean_docs_false_flagged}/${e.clean_docs} | ${e.silent_errors} (${e.silent_money_errors}) | ${usd(e.cost_usd_per_doc)} |`).join("\n");
+
+const trapRows = clean.traps_detail.map((t: any) =>
+  `| ${t.file} | ${t.note} | ${t.caught ? "✅ caught" : "❌ missed"} | ${t.flags.join(", ")} |`).join("\n");
+
+const md = `# Eval report: Document-to-Draft
+
+*Generated ${new Date().toISOString().slice(0, 10)} by \`npm run report\`. Every number below comes from \`out/eval-*.json\`; nothing is hand-entered.*
+
+## What was tested
+30 **synthetic** documents (10 purchase orders → 10 packing slips → 10 invoices) from three invented vendors with three different layouts. Five documents carry a planted error a real AP clerk has to catch:
+
+| Document | Planted error | Clean-PDF result | Flags raised |
+|---|---|---|---|
+${trapRows}
+
+The model (\`${clean.model}\`) only **reads** documents into a strict JSON schema. Deterministic TypeScript checks decide what needs a person: line math, subtotal, 13% HST, total, missing tax ID, duplicate invoice number, PO match (SKU, quantity, price, unit of measure) and invoice-vs-packing-slip quantity. Anything flagged goes to the review queue. Nothing flagged is auto-approved.
+
+## Results
+
+| Run | Field accuracy | Planted errors caught | Planted-error docs auto-approved | Clean docs flagged (false alarms) | Silent errors (money/qty) | Cost per doc |
+|---|---|---|---|---|---|---|
+${rows}
+
+**How to read this:**
+- **Field accuracy:** every header and line field compared with ground truth.
+- **Planted errors caught:** the document was flagged *for the right reason*.
+- **Planted-error docs auto-approved:** the number that matters most. A bad document that reaches approval unflagged.
+- **Silent errors:** a document marked ready to approve even though a field was misread. In brackets: how many of those misreads were money or quantity fields.
+- **Cost:** list-price API cost per document, measured from token usage.
+
+## What broke first, and what fixed it
+1. **The file name leaked into the answer.** On an early run the model returned "T07" as a PO number: it had read the *file name*. Fix: files are sent as \`document.pdf\`. All runs above are after this fix.
+2. **Scanned PDFs sent as-is were read badly** (${pct(RUNS.find((r) => r.label === "scan-pdf")?.e.field_accuracy ?? 0)} field accuracy, ${RUNS.find((r) => r.label === "scan-pdf")?.e.silent_errors ?? "?"} silent errors). Fix: detect image-only pages and render them at 200 dpi as a high-detail image → ${pct(RUNS.find((r) => r.label === "scan-img")?.e.field_accuracy ?? 0)}.
+3. **Misread POs passed silently**, because nothing checks a PO against anything. In a real business the PO lives in the ERP, so the pipeline now matches against the ERP copy, and POs get their own math check.
+4. **Re-reading only flagged documents with a stronger model** cut false alarms on scans (${RUNS.find((r) => r.label === "scan-erp")?.e.clean_docs_false_flagged}→${scanFull?.clean_docs_false_flagged} of ${scanFull?.clean_docs}) at ${usd(scanFull?.cost_usd_per_doc ?? 0)} per document, still well under a cent.
+
+## Honest limits
+- The documents are synthetic and generated by code. Real vendor paperwork is messier: handwriting, stamps, multi-page invoices, credit notes. A client pilot starts with **their** documents and a held-out test set.
+- On scan and fax quality, every document with a planted error still went to review, but for the wrong reason in ${(scanFull?.traps ?? 0) - (scanFull?.traps_caught ?? 0)} of ${scanFull?.traps} cases, and about half the clean documents were flagged too. Scans need a person in the loop; the pipeline makes sure that person sees them.
+- 30 documents is a small test set. Treat these as directional numbers, not production guarantees.
+- Costs use OpenAI list prices at time of writing. The extraction step is provider-agnostic and can be swapped for Claude.
+`;
+fs.writeFileSync(path.join(ROOT, "EVAL_REPORT.md"), md);
+
+// ---------- eval report page ----------
+const esc = (s: string) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
+const runRows = RUNS.map(({ name, how, e }) => `<tr><td><b>${esc(name)}</b><div class="sub">${esc(how)}</div></td>
+<td class="n">${pct(e.field_accuracy)}</td><td class="n">${e.traps_caught}/${e.traps}</td>
+<td class="n ${e.trap_docs_auto_approved ? "bad" : "good"}">${e.trap_docs_auto_approved}</td>
+<td class="n">${e.clean_docs_false_flagged}/${e.clean_docs}</td><td class="n">${e.silent_errors} <span class="sub">(${e.silent_money_errors})</span></td>
+<td class="n">${usd(e.cost_usd_per_doc)}</td></tr>`).join("");
+const trapCards = clean.traps_detail.map((t: any) => `<tr><td>${esc(t.file)}</td><td>${esc(t.note)}</td>
+<td class="${t.caught ? "good" : "bad"}">${t.caught ? "Caught" : "Missed"}</td><td><code>${esc(t.flags.join(", "))}</code></td></tr>`).join("");
+
+const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Eval report: Document-to-Draft</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#16202a;--muted:#5d6b78;--line:#dfe4e8;--good:#1f7a4d;--bad:#b3261e;--accent:#1d4f91;--bg:#f7f8fa}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:1040px;margin:0 auto;padding:40px 28px 60px}h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 10px}
+.lede{color:var(--muted);margin:0 0 24px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.card .v{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}.card .k{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#fbfcfd}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.sub{color:var(--muted);font-size:12px}
+.good{color:var(--good);font-weight:600}.bad{color:var(--bad);font-weight:600}code{font-size:12px}
+ol li{margin-bottom:6px}.foot{color:var(--muted);font-size:12px;margin-top:30px}
+.pipe{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0}.pipe span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}.pipe i{color:var(--muted);font-style:normal}
+</style></head><body><main>
+<h1>Document-to-Draft: eval report</h1>
+<p class="lede">Invoices, POs and packing slips → structured drafts → deterministic checks → a human review queue. The model reads; code decides what needs a person. All numbers are measured on 30 synthetic documents with 5 planted errors.</p>
+<div class="pipe"><span>PDF / scan</span><i>→</i><span>AI reads into a strict schema</span><i>→</i><span>Code checks math, tax, duplicates, PO match</span><i>→</i><span>Flagged → person · Clean → ready to approve</span></div>
+<h2>Digital PDFs</h2>
+<div class="cards">
+<div class="card"><div class="v">${pct(clean.field_accuracy)}</div><div class="k">fields read correctly (${clean.fields_correct}/${clean.fields_scored})</div></div>
+<div class="card"><div class="v">${clean.traps_caught}/${clean.traps}</div><div class="k">planted errors caught</div></div>
+<div class="card"><div class="v">${clean.clean_docs_false_flagged}/${clean.clean_docs}</div><div class="k">clean documents falsely flagged</div></div>
+<div class="card"><div class="v">${usd(clean.cost_usd_per_doc)}</div><div class="k">API cost per document</div></div>
+</div>
+<h2>The planted errors</h2>
+<table><tr><th>Document</th><th>Planted error</th><th>Result</th><th>Flags raised</th></tr>${trapCards}</table>
+<h2>Stress test: scans and faxes</h2>
+<table><tr><th>Run</th><th>Field accuracy</th><th>Errors caught</th><th>Bad docs auto-approved</th><th>False alarms</th><th>Silent errors (money/qty)</th><th>Cost/doc</th></tr>${runRows}</table>
+<h2>What broke first</h2>
+<ol>
+<li><b>The file name leaked into the answer.</b> The model returned "T07" as a PO number because it read the file name. Files are now sent anonymously.</li>
+<li><b>Scans sent as PDFs were read at low resolution.</b> Image-only pages are now rendered at 200 dpi and sent as high-detail images.</li>
+<li><b>Misread POs passed silently.</b> POs now come from the ERP (the system of record) and get their own math check.</li>
+<li><b>Too many false alarms on scans.</b> Only flagged documents get a second read from a stronger model, which keeps the average cost under a cent.</li>
+</ol>
+<h2>Limits</h2>
+<p>Synthetic documents, 30 of them: directional, not a production guarantee. On scans, every bad document still reached a person, but about half the clean ones did too. A client pilot uses the client's own documents and a held-out test set.</p>
+<p class="foot">Model: ${esc(clean.model)} (second read: gpt-4.1). Costs at OpenAI list prices. Generated by <code>npm run report</code> from <code>out/eval-*.json</code>.</p>
+</main></body></html>`;
+fs.mkdirSync(path.join(ROOT, "report"), { recursive: true });
+fs.writeFileSync(path.join(ROOT, "report/index.html"), html);
+
+// ---------- review queue ----------
+const results = load("results-clean.json");
+const truthNotes: Record<string, string | null> = {};
+for (const r of results) truthNotes[r.file] = JSON.parse(fs.readFileSync(path.join(ROOT, "data/truth", r.file.replace(".pdf", ".json")), "utf8")).trap_note;
+const imgDir = path.join(ROOT, "review/img");
+fs.mkdirSync(imgDir, { recursive: true });
+for (const r of results) {
+  const out = path.join(imgDir, r.file.replace(".pdf", ""));
+  if (!fs.existsSync(out + ".png")) execFileSync("pdftoppm", ["-r", "80", "-png", "-singlefile", path.join(ROOT, "data/docs", r.file), out]);
+}
+fs.writeFileSync(path.join(ROOT, "review/data.js"), `window.RESULTS = ${JSON.stringify(results)};`);
+console.log("Wrote EVAL_REPORT.md, report/index.html, review/data.js");

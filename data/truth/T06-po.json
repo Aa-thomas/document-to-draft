@@ -1,0 +1,44 @@
+{
+  "file": "T06-po.pdf",
+  "transaction": "T06",
+  "expected_flags": [],
+  "trap_note": null,
+  "data": {
+    "doc_type": "purchase_order",
+    "vendor_name": "Lakeshore Fasteners Ltd.",
+    "vendor_tax_id": null,
+    "doc_number": "4500-1106",
+    "doc_date": "2026-11-06",
+    "po_number": "4500-1106",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "LF-CT-8",
+        "description": "Cable tie 8in (pack of 100)",
+        "qty": 120,
+        "uom": "PK",
+        "unit_price": 4.25,
+        "line_total": 510
+      },
+      {
+        "sku": "LF-AN-12",
+        "description": "Concrete wedge anchor 1/2in",
+        "qty": 150,
+        "uom": "EA",
+        "unit_price": 1.95,
+        "line_total": 292.5
+      },
+      {
+        "sku": "LF-W8",
+        "description": "Flat washer M8 (box of 100)",
+        "qty": 10,
+        "uom": "BX",
+        "unit_price": 5.4,
+        "line_total": 54
+      }
+    ],
+    "subtotal": 856.5,
+    "tax_amount": null,
+    "total": null
+  }
+}

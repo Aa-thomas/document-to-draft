@@ -1,0 +1,27 @@
+{
+  "name": "document-to-draft",
+  "version": "1.0.0",
+  "description": "Invoices, POs and packing slips -> checked drafts -> human review queue, with a measured eval",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "generate": "node src/generate.ts",
+    "scans": "bash scripts/make-scans.sh scan && bash scripts/make-scans.sh fax",
+    "run": "node src/run.ts",
+    "eval": "node src/eval.ts",
+    "report": "node src/report.ts",
+    "screenshots": "node scripts/screenshots.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "dependencies": {
+    "openai": "^7.68.0",
+    "pdfkit": "^0.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pdfkit": "^0.17.7",
+    "playwright-core": "^1.65.2",
+    "typescript": "^7.0.2"
+  },
+  "license": "MIT"
+}

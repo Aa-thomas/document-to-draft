@@ -1,0 +1,38 @@
+{
+  "file": "T09-slip.pdf",
+  "transaction": "T09",
+  "expected_flags": [
+    "UOM_MISMATCH"
+  ],
+  "trap_note": "Slip lists LF-AN-12 as 300 BX; PO ordered 300 EA",
+  "data": {
+    "doc_type": "packing_list",
+    "vendor_name": "Lakeshore Fasteners Ltd.",
+    "vendor_tax_id": null,
+    "doc_number": "LS-55188",
+    "doc_date": "2026-11-14",
+    "po_number": "4500-1109",
+    "currency": null,
+    "lines": [
+      {
+        "sku": "LF-M8-30",
+        "description": "Hex bolt M8x30 zinc (box of 100)",
+        "qty": 40,
+        "uom": "BX",
+        "unit_price": null,
+        "line_total": null
+      },
+      {
+        "sku": "LF-AN-12",
+        "description": "Concrete wedge anchor 1/2in",
+        "qty": 300,
+        "uom": "BX",
+        "unit_price": null,
+        "line_total": null
+      }
+    ],
+    "subtotal": null,
+    "tax_amount": null,
+    "total": null
+  }
+}

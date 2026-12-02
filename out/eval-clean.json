@@ -1,0 +1,131 @@
+{
+  "set": "clean",
+  "model": "gpt-4.1-mini",
+  "escalated": 0,
+  "po_source": "document",
+  "run_at": "2026-12-02T03:10:09.200Z",
+  "documents": 30,
+  "field_accuracy": 1,
+  "fields_scored": 577,
+  "fields_correct": 577,
+  "silent_errors": 0,
+  "silent_money_errors": 0,
+  "trap_docs_auto_approved": 0,
+  "silent_error_docs": [],
+  "trap_docs_routed_to_review": 5,
+  "traps_caught": 5,
+  "traps": 5,
+  "clean_docs": 25,
+  "clean_docs_false_flagged": 0,
+  "routed_to_review": 5,
+  "extraction_errors": 0,
+  "cost_usd_total": 0.018099200000000003,
+  "cost_usd_per_doc": 0.0006033066666666667,
+  "tokens_in": 21412,
+  "tokens_out": 5959,
+  "latency_ms_p50": 3585,
+  "latency_ms_p95": 4856,
+  "per_field": {
+    "doc_type": {
+      "accuracy": 1,
+      "n": 30
+    },
+    "vendor_name": {
+      "accuracy": 1,
+      "n": 30
+    },
+    "doc_number": {
+      "accuracy": 1,
+      "n": 30
+    },
+    "doc_date": {
+      "accuracy": 1,
+      "n": 30
+    },
+    "po_number": {
+      "accuracy": 1,
+      "n": 30
+    },
+    "subtotal": {
+      "accuracy": 1,
+      "n": 20
+    },
+    "line.sku": {
+      "accuracy": 1,
+      "n": 87
+    },
+    "line.qty": {
+      "accuracy": 1,
+      "n": 87
+    },
+    "line.uom": {
+      "accuracy": 1,
+      "n": 87
+    },
+    "line.unit_price": {
+      "accuracy": 1,
+      "n": 58
+    },
+    "line.line_total": {
+      "accuracy": 1,
+      "n": 58
+    },
+    "vendor_tax_id": {
+      "accuracy": 1,
+      "n": 10
+    },
+    "tax_amount": {
+      "accuracy": 1,
+      "n": 10
+    },
+    "total": {
+      "accuracy": 1,
+      "n": 10
+    }
+  },
+  "traps_detail": [
+    {
+      "file": "T09-slip.pdf",
+      "note": "Slip lists LF-AN-12 as 300 BX; PO ordered 300 EA",
+      "caught": true,
+      "flags": [
+        "UOM_MISMATCH"
+      ]
+    },
+    {
+      "file": "T03-inv.pdf",
+      "note": "Line 4 billed $309.00; 200 x $1.95 = $390.00 (transposed digits)",
+      "caught": true,
+      "flags": [
+        "LINE_MATH"
+      ]
+    },
+    {
+      "file": "T05-inv.pdf",
+      "note": "Invoice number MRP-0093 was already used on T02",
+      "caught": true,
+      "flags": [
+        "DUPLICATE_INVOICE"
+      ]
+    },
+    {
+      "file": "T07-inv.pdf",
+      "note": "Invoice bills 120 rolls of NB-1001; PO ordered and slip shipped 100",
+      "caught": true,
+      "flags": [
+        "QTY_EXCEEDS_PO",
+        "QTY_EXCEEDS_SHIPPED"
+      ]
+    },
+    {
+      "file": "T08-inv.pdf",
+      "note": "Vendor GST/HST number missing from invoice",
+      "caught": true,
+      "flags": [
+        "MISSING_TAX_ID"
+      ]
+    }
+  ],
+  "false_flags": [],
+  "field_misses": []
+}

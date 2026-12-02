@@ -1,0 +1,36 @@
+{
+  "file": "T05-slip.pdf",
+  "transaction": "T05",
+  "expected_flags": [],
+  "trap_note": null,
+  "data": {
+    "doc_type": "packing_list",
+    "vendor_name": "Maple Ridge Packaging Co.",
+    "vendor_tax_id": null,
+    "doc_number": "MR-SLP-2231",
+    "doc_date": "2026-11-08",
+    "po_number": "4500-1105",
+    "currency": null,
+    "lines": [
+      {
+        "sku": "MR-502",
+        "description": "Corrugated box 18x12x10, bundle of 25",
+        "qty": 40,
+        "uom": "PK",
+        "unit_price": null,
+        "line_total": null
+      },
+      {
+        "sku": "MR-720",
+        "description": "Poly mailer 10x13 (case of 500)",
+        "qty": 6,
+        "uom": "CS",
+        "unit_price": null,
+        "line_total": null
+      }
+    ],
+    "subtotal": null,
+    "tax_amount": null,
+    "total": null
+  }
+}

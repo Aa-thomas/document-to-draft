@@ -1,0 +1,44 @@
+{
+  "file": "T01-slip.pdf",
+  "transaction": "T01",
+  "expected_flags": [],
+  "trap_note": null,
+  "data": {
+    "doc_type": "packing_list",
+    "vendor_name": "Northbay Industrial Supply",
+    "vendor_tax_id": null,
+    "doc_number": "PS-30411",
+    "doc_date": "2026-11-05",
+    "po_number": "4500-1101",
+    "currency": null,
+    "lines": [
+      {
+        "sku": "NB-1001",
+        "description": "Stretch wrap 18in x 1500ft",
+        "qty": 40,
+        "uom": "RL",
+        "unit_price": null,
+        "line_total": null
+      },
+      {
+        "sku": "NB-1007",
+        "description": "Thermal pallet labels 4x6 (roll of 500)",
+        "qty": 12,
+        "uom": "RL",
+        "unit_price": null,
+        "line_total": null
+      },
+      {
+        "sku": "NB-3302",
+        "description": "Nitrile gloves, size L (box of 100)",
+        "qty": 30,
+        "uom": "BX",
+        "unit_price": null,
+        "line_total": null
+      }
+    ],
+    "subtotal": null,
+    "tax_amount": null,
+    "total": null
+  }
+}

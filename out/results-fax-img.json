@@ -1,0 +1,1691 @@
+[
+  {
+    "file": "T01-po.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "purchase_order",
+      "vendor_name": "Northbay Industrial Supply",
+      "vendor_tax_id": null,
+      "doc_number": "4509-1101",
+      "doc_date": "2026-11-02",
+      "po_number": "4509-1101",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "NB-1001",
+          "description": "Stretch wrap 18in x 1500ft",
+          "qty": 40,
+          "uom": "RL",
+          "unit_price": 24.5,
+          "line_total": 980
+        },
+        {
+          "sku": "NB-1007",
+          "description": "Thermal pallet labels 4x6 (roll of 500)",
+          "qty": 12,
+          "uom": "RL",
+          "unit_price": 18.75,
+          "line_total": 225
+        },
+        {
+          "sku": "NB-3302",
+          "description": "Nitrile gloves, size L (box of 100)",
+          "qty": 30,
+          "uom": "BX",
+          "unit_price": 11.9,
+          "line_total": 357
+        }
+      ],
+      "subtotal": 1562,
+      "tax_amount": null,
+      "total": 1562
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 213,
+      "latency_ms": 6390,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [],
+    "route": "ready_for_approval"
+  },
+  {
+    "file": "T02-po.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "purchase_order",
+      "vendor_name": "Maple Ridge Packaging Co.",
+      "vendor_tax_id": null,
+      "doc_number": "459-1107",
+      "doc_date": "2026-11-02",
+      "po_number": "459-1107",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "MR-501",
+          "description": "Corrugated Box 12x12x12, bundle of 25",
+          "qty": 60,
+          "uom": "PK",
+          "unit_price": 21.25,
+          "line_total": 1275
+        },
+        {
+          "sku": "MR-610",
+          "description": "Void-fill kraft paper roll",
+          "qty": 10,
+          "uom": "RL",
+          "unit_price": 38,
+          "line_total": 380
+        },
+        {
+          "sku": "MR-801",
+          "description": "Edge protector 36in",
+          "qty": 400,
+          "uom": "EA",
+          "unit_price": 0.85,
+          "line_total": 340
+        }
+      ],
+      "subtotal": 7995,
+      "tax_amount": null,
+      "total": 7995
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 197,
+      "latency_ms": 4136,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "SUBTOTAL_MATH",
+        "message": "PO lines add up to $1995.00, PO value says $7995.00"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T03-po.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "purchase_order",
+      "vendor_name": "Lakeshore Fasteners Ltd.",
+      "vendor_tax_id": null,
+      "doc_number": "4509-1103",
+      "doc_date": "2006-11-03",
+      "po_number": "4509-1103",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "LF-M8-30",
+          "description": "Hex bolt M8x30 zinc (box of 100)",
+          "qty": 25,
+          "uom": "BX",
+          "unit_price": 14.6,
+          "line_total": 365
+        },
+        {
+          "sku": "LF-M8-N",
+          "description": "Hex nut M8 zinc (box of 100)",
+          "qty": 25,
+          "uom": "BX",
+          "unit_price": 7.8,
+          "line_total": 195
+        },
+        {
+          "sku": "LF-W8",
+          "description": "Flat washer M8 (box of 100)",
+          "qty": 25,
+          "uom": "BX",
+          "unit_price": 5.4,
+          "line_total": 135
+        },
+        {
+          "sku": "LF-AN-12",
+          "description": "Concrete wedge anchor 1/2in",
+          "qty": 200,
+          "uom": "EA",
+          "unit_price": 1.95,
+          "line_total": 390
+        }
+      ],
+      "subtotal": 1085,
+      "tax_amount": null,
+      "total": 1085
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 254,
+      "latency_ms": 5228,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [],
+    "route": "ready_for_approval"
+  },
+  {
+    "file": "T04-po.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "purchase_order",
+      "vendor_name": "Harbourline Distribution Inc.",
+      "vendor_tax_id": null,
+      "doc_number": "459-1104",
+      "doc_date": "2026-11-04",
+      "po_number": "459-1104",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "NB-2210",
+          "description": "Safety box cutter, retractable",
+          "qty": 50,
+          "uom": "EA",
+          "unit_price": 6.2,
+          "line_total": 310
+        },
+        {
+          "sku": "NB-4100",
+          "description": "Packing tape 2in clear (case of 36)",
+          "qty": 8,
+          "uom": "CS",
+          "unit_price": 52,
+          "line_total": 416
+        }
+      ],
+      "subtotal": 726,
+      "tax_amount": null,
+      "total": 726
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 158,
+      "latency_ms": 3846,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [],
+    "route": "ready_for_approval"
+  },
+  {
+    "file": "T05-po.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "purchase_order",
+      "vendor_name": "Maple Ridge Packaging Co.",
+      "vendor_tax_id": null,
+      "doc_number": "450-1105",
+      "doc_date": "2026-11-05",
+      "po_number": "450-1105",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "MR-502",
+          "description": "Corrugated Box 18x12x10, bundle of 25",
+          "qty": 40,
+          "uom": "PK",
+          "unit_price": 26.4,
+          "line_total": 1056
+        },
+        {
+          "sku": "MR-720",
+          "description": "Poly mailer 10x13 (case of 500)",
+          "qty": 6,
+          "uom": "CS",
+          "unit_price": 64.5,
+          "line_total": 387
+        }
+      ],
+      "subtotal": 1443,
+      "tax_amount": null,
+      "total": 1443
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 160,
+      "latency_ms": 3855,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [],
+    "route": "ready_for_approval"
+  },
+  {
+    "file": "T06-po.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "purchase_order",
+      "vendor_name": "Lakeshore Fasteners Ltd.",
+      "vendor_tax_id": null,
+      "doc_number": "450-1106",
+      "doc_date": "2026-11-06",
+      "po_number": "450-1106",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "LF-CF8",
+          "description": "Cable tie 8in (pack of 100)",
+          "qty": 120,
+          "uom": "PK",
+          "unit_price": 4.25,
+          "line_total": 510
+        },
+        {
+          "sku": "LF-AN12",
+          "description": "Concrete wedge anchor 1/2in",
+          "qty": 150,
+          "uom": "EA",
+          "unit_price": 1.95,
+          "line_total": 292.5
+        },
+        {
+          "sku": "LF-W8",
+          "description": "Flat washer M8 (box of 100)",
+          "qty": 10,
+          "uom": "BX",
+          "unit_price": 5.4,
+          "line_total": 54
+        }
+      ],
+      "subtotal": 856.5,
+      "tax_amount": null,
+      "total": null
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 196,
+      "latency_ms": 4729,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [],
+    "route": "ready_for_approval"
+  },
+  {
+    "file": "T07-po.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "purchase_order",
+      "vendor_name": "Harbourline Distribution Inc.",
+      "vendor_tax_id": null,
+      "doc_number": "459-1107",
+      "doc_date": "2026-11-09",
+      "po_number": "459-1107",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "NB-1001",
+          "description": "Stretch wrap 18in x 1500ft",
+          "qty": 100,
+          "uom": "RL",
+          "unit_price": 24.5,
+          "line_total": 2450
+        },
+        {
+          "sku": "NB-1007",
+          "description": "Thermal pallet labels 4x6 (roll of 500)",
+          "qty": 20,
+          "uom": "RL",
+          "unit_price": 18.75,
+          "line_total": 375
+        }
+      ],
+      "subtotal": 2825,
+      "tax_amount": null,
+      "total": 2825
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 167,
+      "latency_ms": 2727,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [],
+    "route": "ready_for_approval"
+  },
+  {
+    "file": "T08-po.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "purchase_order",
+      "vendor_name": "Maple Ridge Packaging Co.",
+      "vendor_tax_id": null,
+      "doc_number": "4509-1106",
+      "doc_date": "2026-11-10",
+      "po_number": "4509-1106",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "MR-501",
+          "description": "Corrugated box 12x12x12, bundle of 25",
+          "qty": 30,
+          "uom": "PK",
+          "unit_price": 21.25,
+          "line_total": 637.5
+        },
+        {
+          "sku": "MR-502",
+          "description": "Corrugated box 18x12x10, bundle of 25",
+          "qty": 30,
+          "uom": "PK",
+          "unit_price": 26.4,
+          "line_total": 792
+        },
+        {
+          "sku": "MR-610",
+          "description": "Void-fill kraft paper roll",
+          "qty": 6,
+          "uom": "RL",
+          "unit_price": 38,
+          "line_total": 228
+        },
+        {
+          "sku": "MR-801",
+          "description": "Edge protector 36in",
+          "qty": 250,
+          "uom": "EA",
+          "unit_price": 0.85,
+          "line_total": 212.5
+        }
+      ],
+      "subtotal": 1870,
+      "tax_amount": null,
+      "total": 1870
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 234,
+      "latency_ms": 3526,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [],
+    "route": "ready_for_approval"
+  },
+  {
+    "file": "T09-po.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "purchase_order",
+      "vendor_name": "Harbourline Distribution Inc.",
+      "vendor_tax_id": null,
+      "doc_number": "459-1109",
+      "doc_date": "2026-11-11",
+      "po_number": "459-1109",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "LF M8-30",
+          "description": "Hex bolt M8x30 zinc (box of 100)",
+          "qty": 40,
+          "uom": "BX",
+          "unit_price": 14.6,
+          "line_total": 584
+        },
+        {
+          "sku": "LF-AN-12",
+          "description": "Concrete wedge anchor 1/2in",
+          "qty": 300,
+          "uom": "EA",
+          "unit_price": 1.95,
+          "line_total": 585
+        }
+      ],
+      "subtotal": 1169,
+      "tax_amount": null,
+      "total": 1169
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 157,
+      "latency_ms": 2687,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [],
+    "route": "ready_for_approval"
+  },
+  {
+    "file": "T10-po.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "purchase_order",
+      "vendor_name": "Harbourline Distribution Inc.",
+      "vendor_tax_id": null,
+      "doc_number": "4590-1170",
+      "doc_date": "2026-11-12",
+      "po_number": "4590-1170",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "NB-3302",
+          "description": "Nitrile gloves, size L (box of 100)",
+          "qty": 60,
+          "uom": "BX",
+          "unit_price": 11.9,
+          "line_total": 714
+        },
+        {
+          "sku": "NB-4100",
+          "description": "Packing tape 2in clear (case of 36)",
+          "qty": 12,
+          "uom": "CS",
+          "unit_price": 52,
+          "line_total": 624
+        },
+        {
+          "sku": "NB-2210",
+          "description": "Safety box cutter, retractable",
+          "qty": 24,
+          "uom": "EA",
+          "unit_price": 6.2,
+          "line_total": 148.8
+        },
+        {
+          "sku": "NB-1007",
+          "description": "Thermal pallet labels 4x6 (roll of 500)",
+          "qty": 6,
+          "uom": "Pk",
+          "unit_price": 18.75,
+          "line_total": 112.5
+        }
+      ],
+      "subtotal": null,
+      "tax_amount": null,
+      "total": 2199.3
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 252,
+      "latency_ms": 4211,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [],
+    "route": "ready_for_approval"
+  },
+  {
+    "file": "T01-slip.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "packing_list",
+      "vendor_name": "Northbay Industrial Supply",
+      "vendor_tax_id": null,
+      "doc_number": "PS-30811",
+      "doc_date": "2026-11-05",
+      "po_number": null,
+      "currency": null,
+      "lines": [
+        {
+          "sku": "NB-1001",
+          "description": "Stretch wrap 18in x 1500ft",
+          "qty": 40,
+          "uom": "RL",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "NB-7007",
+          "description": "Thermal pallet labels 4x6 (roll of 500)",
+          "qty": 12,
+          "uom": "RL",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "NB-3302",
+          "description": "Nitrile gloves, size L (box of 100)",
+          "qty": 30,
+          "uom": "BX",
+          "unit_price": null,
+          "line_total": null
+        }
+      ],
+      "subtotal": null,
+      "tax_amount": null,
+      "total": null
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 190,
+      "latency_ms": 3008,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "MISSING_FIELD",
+        "message": "Missing po number"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T02-slip.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "packing_list",
+      "vendor_name": "Maple Ridge Packaging Co.",
+      "vendor_tax_id": null,
+      "doc_number": "MR-SLP2207",
+      "doc_date": "2026-11-05",
+      "po_number": "4500-1102",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "MR-501",
+          "description": "Corrugated box 12x12x12, bundle of 25",
+          "qty": 60,
+          "uom": "PK",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "MR-600",
+          "description": "Void-fill kraft paper roll",
+          "qty": 10,
+          "uom": "RL",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "MR-801",
+          "description": "Edge protector 36in",
+          "qty": 400,
+          "uom": "EA",
+          "unit_price": null,
+          "line_total": null
+        }
+      ],
+      "subtotal": null,
+      "tax_amount": null,
+      "total": null
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 180,
+      "latency_ms": 2994,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "PO_NOT_FOUND",
+        "message": "No purchase order 4500-1102 on file"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T03-slip.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "packing_list",
+      "vendor_name": "LANGUAGE FASTENERS LTD.",
+      "vendor_tax_id": null,
+      "doc_number": "BL-58102",
+      "doc_date": "2026-11-06",
+      "po_number": "4500-1103",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "LF-MB-30",
+          "description": "Hex bolt M8x30 zinc (box of 100)",
+          "qty": 25,
+          "uom": "BX",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "LF-M8-N",
+          "description": "Hex nut M8 zinc (box of 100)",
+          "qty": 25,
+          "uom": "BX",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "LF-W8",
+          "description": "Flat washer M8 (box of 100)",
+          "qty": 25,
+          "uom": "BX",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "LF-AN-12",
+          "description": "Concrete wedge anchor 1/2in",
+          "qty": 200,
+          "uom": "EA",
+          "unit_price": null,
+          "line_total": null
+        }
+      ],
+      "subtotal": null,
+      "tax_amount": null,
+      "total": null
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 231,
+      "latency_ms": 3579,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "PO_NOT_FOUND",
+        "message": "No purchase order 4500-1103 on file"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T04-slip.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "packing_list",
+      "vendor_name": "Northbay Industrial Supply",
+      "vendor_tax_id": null,
+      "doc_number": "PS-30458",
+      "doc_date": "2026-11-07",
+      "po_number": null,
+      "currency": null,
+      "lines": [
+        {
+          "sku": "NB-2210",
+          "description": "Safety box cutter, retractable",
+          "qty": 50,
+          "uom": "EA",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "NB-4700",
+          "description": "Packing tape 2in clear (case of 36)",
+          "qty": 8,
+          "uom": "CS",
+          "unit_price": null,
+          "line_total": null
+        }
+      ],
+      "subtotal": null,
+      "tax_amount": null,
+      "total": null
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 142,
+      "latency_ms": 2959,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "MISSING_FIELD",
+        "message": "Missing po number"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T05-slip.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "packing_list",
+      "vendor_name": "Maple Ridge Packaging Co.",
+      "vendor_tax_id": null,
+      "doc_number": "MR-SLP 2231",
+      "doc_date": "2026-11-08",
+      "po_number": null,
+      "currency": null,
+      "lines": [
+        {
+          "sku": "MR-502",
+          "description": "Corrugated box 18x12x10, bundle of 25",
+          "qty": 40,
+          "uom": "PK",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "MR-720",
+          "description": "Poly mailer 10x13 (case of 500)",
+          "qty": 6,
+          "uom": "CS",
+          "unit_price": null,
+          "line_total": null
+        }
+      ],
+      "subtotal": null,
+      "tax_amount": null,
+      "total": null
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 152,
+      "latency_ms": 3854,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "MISSING_FIELD",
+        "message": "Missing po number"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T06-slip.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "packing_list",
+      "vendor_name": "LANGUAGE FASTENERS LTD.",
+      "vendor_tax_id": null,
+      "doc_number": "B-56339",
+      "doc_date": "2026-11-09",
+      "po_number": "4500-1106",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "LF-CT-8",
+          "description": "Cable tie Bin (pack of 100)",
+          "qty": 20,
+          "uom": "PK",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "LF-AN-12",
+          "description": "Concrete wedge anchor 1/2in",
+          "qty": 50,
+          "uom": "EA",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "LF-W8",
+          "description": "Flat washer M8 (box of 100)",
+          "qty": 10,
+          "uom": "BX",
+          "unit_price": null,
+          "line_total": null
+        }
+      ],
+      "subtotal": null,
+      "tax_amount": null,
+      "total": null
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 187,
+      "latency_ms": 3375,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "PO_NOT_FOUND",
+        "message": "No purchase order 4500-1106 on file"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T07-slip.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "packing_list",
+      "vendor_name": "Northbay Industrial Supply",
+      "vendor_tax_id": null,
+      "doc_number": "PS-30502",
+      "doc_date": "2026-11-12",
+      "po_number": null,
+      "currency": null,
+      "lines": [
+        {
+          "sku": "NB-1001",
+          "description": "Stretch wrap 18in x 1500ft",
+          "qty": 100,
+          "uom": "RL",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "NB-7007",
+          "description": "Thermal pallet labels 4x6 (roll of 500)",
+          "qty": 20,
+          "uom": "RL",
+          "unit_price": null,
+          "line_total": null
+        }
+      ],
+      "subtotal": null,
+      "tax_amount": null,
+      "total": null
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 148,
+      "latency_ms": 3276,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "MISSING_FIELD",
+        "message": "Missing po number"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T08-slip.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "packing_list",
+      "vendor_name": "Maple Ridge Packaging Co.",
+      "vendor_tax_id": null,
+      "doc_number": "MR-SLP 2260",
+      "doc_date": "2026-11-13",
+      "po_number": null,
+      "currency": null,
+      "lines": [
+        {
+          "sku": "MR-501",
+          "description": "Corrugated box 12x12x12, bundle of 25",
+          "qty": 30,
+          "uom": "PK",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "MR-502",
+          "description": "Corrugated box 18x12x10, bundle of 25",
+          "qty": 30,
+          "uom": "PK",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "MR-610",
+          "description": "Void-fill kraft paper roll",
+          "qty": 6,
+          "uom": "RL",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "MR-801",
+          "description": "Edge protector 36in",
+          "qty": 250,
+          "uom": "EA",
+          "unit_price": null,
+          "line_total": null
+        }
+      ],
+      "subtotal": null,
+      "tax_amount": null,
+      "total": null
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 219,
+      "latency_ms": 3428,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "MISSING_FIELD",
+        "message": "Missing po number"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T09-slip.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "packing_list",
+      "vendor_name": "Lansing Fasteners Ltd.",
+      "vendor_tax_id": null,
+      "doc_number": "845988",
+      "doc_date": "2026-11-14",
+      "po_number": "4500-1109",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "LF-MB-30",
+          "description": "Hex bolt M8x30 zinc (box of 100)",
+          "qty": 40,
+          "uom": "BX",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "LF-AN-12",
+          "description": "Concrete wedge anchor 1/2in",
+          "qty": 300,
+          "uom": "BX",
+          "unit_price": null,
+          "line_total": null
+        }
+      ],
+      "subtotal": null,
+      "tax_amount": null,
+      "total": null
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 150,
+      "latency_ms": 2960,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "PO_NOT_FOUND",
+        "message": "No purchase order 4500-1109 on file"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T10-slip.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "packing_list",
+      "vendor_name": "Northbay Industrial Supply",
+      "vendor_tax_id": null,
+      "doc_number": "PS-30547",
+      "doc_date": "2026-11-15",
+      "po_number": null,
+      "currency": null,
+      "lines": [
+        {
+          "sku": "NB-3302",
+          "description": "Nitrile gloves, size L (box of 100)",
+          "qty": 60,
+          "uom": "BX",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "NB-4700",
+          "description": "Packing tape 2in clear (case of 36)",
+          "qty": 12,
+          "uom": "CS",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "NB-2210",
+          "description": "Safety box cutter, retractable",
+          "qty": 24,
+          "uom": "EA",
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "sku": "NB-1007",
+          "description": "Thermal pallet labels 4x6 (roll of 500)",
+          "qty": 6,
+          "uom": "RL",
+          "unit_price": null,
+          "line_total": null
+        }
+      ],
+      "subtotal": null,
+      "tax_amount": null,
+      "total": null
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 227,
+      "latency_ms": 4330,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "MISSING_FIELD",
+        "message": "Missing po number"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T01-inv.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "invoice",
+      "vendor_name": "Northbay Industrial Supply",
+      "vendor_tax_id": "784512369 RT0001",
+      "doc_number": "INS-26817",
+      "doc_date": "2026-11-06",
+      "po_number": "4500-1101",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "NB-1001",
+          "description": "Stretch wrap 18in x 1500ft",
+          "qty": 40,
+          "uom": "RL",
+          "unit_price": 24.5,
+          "line_total": 980
+        },
+        {
+          "sku": "NB-1007",
+          "description": "Thermal pallet labels 4x6 (roll of 500)",
+          "qty": 12,
+          "uom": "RL",
+          "unit_price": 18.75,
+          "line_total": 225
+        },
+        {
+          "sku": "NB-3302",
+          "description": "Nitrile gloves, size L (box of 100)",
+          "qty": 30,
+          "uom": "BX",
+          "unit_price": 11.9,
+          "line_total": 357
+        }
+      ],
+      "subtotal": 1562,
+      "tax_amount": 203.06,
+      "total": 1765.06
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 210,
+      "latency_ms": 3246,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "PO_NOT_FOUND",
+        "message": "No purchase order 4500-1101 on file"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T02-inv.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "invoice",
+      "vendor_name": "Maple Ridge Packaging Co.",
+      "vendor_tax_id": "812345674 RT0001",
+      "doc_number": "MRP-0093",
+      "doc_date": "2026-11-06",
+      "po_number": "4500-1102",
+      "currency": "CAD",
+      "lines": [
+        {
+          "sku": "MR-501",
+          "description": "Corrugated box 12x12x12, bundle of 25",
+          "qty": 60,
+          "uom": "PK",
+          "unit_price": 21.25,
+          "line_total": 1275
+        },
+        {
+          "sku": "MR-610",
+          "description": "Void-fill kraft paper roll",
+          "qty": 10,
+          "uom": "RL",
+          "unit_price": 38,
+          "line_total": 380
+        },
+        {
+          "sku": "MR-801",
+          "description": "Edge protector 36in",
+          "qty": 400,
+          "uom": "EA",
+          "unit_price": 0.85,
+          "line_total": 340
+        }
+      ],
+      "subtotal": 1995,
+      "tax_amount": 259.35,
+      "total": null
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 192,
+      "latency_ms": 3300,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "MISSING_FIELD",
+        "message": "Missing total"
+      },
+      {
+        "code": "PO_NOT_FOUND",
+        "message": "No purchase order 4500-1102 on file"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T03-inv.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "invoice",
+      "vendor_name": "LANKOCK FASTENERS LTD.",
+      "vendor_tax_id": "736251948 RT0001",
+      "doc_number": "LF-77120",
+      "doc_date": "2026-11-07",
+      "po_number": "4500-1103",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "LF-MB-30",
+          "description": "HEX BOLT M8X30 ZINC (BOX OF 100)",
+          "qty": 25,
+          "uom": "BX",
+          "unit_price": 1.6,
+          "line_total": 40
+        },
+        {
+          "sku": "LF-MB-N",
+          "description": "HEX NUT M8 ZINC (BOX OF 100)",
+          "qty": 25,
+          "uom": "BX",
+          "unit_price": 7.8,
+          "line_total": 195
+        },
+        {
+          "sku": "LF-W8",
+          "description": "FLAT WASHER M8 (BOX OF 100)",
+          "qty": 25,
+          "uom": "BX",
+          "unit_price": 5.4,
+          "line_total": 135
+        },
+        {
+          "sku": "LF-AN-12",
+          "description": "CONCRETE WEDGE ANCHOR 1/2IN",
+          "qty": 200,
+          "uom": "EA",
+          "unit_price": 1.95,
+          "line_total": 309
+        }
+      ],
+      "subtotal": 1004,
+      "tax_amount": 130.52,
+      "total": 1134.52
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 272,
+      "latency_ms": 5289,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "LINE_MATH",
+        "message": "Line 4 (LF-AN-12): 200 × $1.95 = $390.00, but the invoice says $309.00"
+      },
+      {
+        "code": "SUBTOTAL_MATH",
+        "message": "Lines add up to $679.00, but the subtotal says $1004.00"
+      },
+      {
+        "code": "PO_NOT_FOUND",
+        "message": "No purchase order 4500-1103 on file"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T04-inv.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "invoice",
+      "vendor_name": "Northbay Industrial Supply",
+      "vendor_tax_id": "784512369 RT0001",
+      "doc_number": "INS-26852",
+      "doc_date": "2026-11-08",
+      "po_number": "4500-1104",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "NB-2210",
+          "description": "Safety box cutter, retractable",
+          "qty": 50,
+          "uom": "EA",
+          "unit_price": 56.2,
+          "line_total": 310
+        },
+        {
+          "sku": "NB-4100",
+          "description": "Packing tape 2in clear (case of 36)",
+          "qty": 8,
+          "uom": "CS",
+          "unit_price": 52,
+          "line_total": 416
+        }
+      ],
+      "subtotal": 726,
+      "tax_amount": 94.38,
+      "total": 820.38
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 156,
+      "latency_ms": 3640,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "LINE_MATH",
+        "message": "Line 1 (NB-2210): 50 × $56.20 = $2810.00, but the invoice says $310.00"
+      },
+      {
+        "code": "PO_NOT_FOUND",
+        "message": "No purchase order 4500-1104 on file"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T05-inv.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "invoice",
+      "vendor_name": "Maple Ridge Packaging Co.",
+      "vendor_tax_id": "812345674 RT0001",
+      "doc_number": "MRP-0093",
+      "doc_date": "2026-11-09",
+      "po_number": "4500-1105",
+      "currency": "CAD",
+      "lines": [
+        {
+          "sku": "MR-502",
+          "description": "Corrugated box 18x12x10, bundle of 25",
+          "qty": 40,
+          "uom": "PK",
+          "unit_price": 26.4,
+          "line_total": 1056
+        },
+        {
+          "sku": "MR-720",
+          "description": "Poly mailer 10x13 (case of 500)",
+          "qty": 6,
+          "uom": "CS",
+          "unit_price": 64.5,
+          "line_total": 387
+        }
+      ],
+      "subtotal": 1443,
+      "tax_amount": 187.59,
+      "total": 1630.59
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 176,
+      "latency_ms": 3231,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "DUPLICATE_INVOICE",
+        "message": "Invoice MRP-0093 from Maple Ridge Packaging Co. was already processed (T02-inv.pdf). Possible double payment"
+      },
+      {
+        "code": "PO_NOT_FOUND",
+        "message": "No purchase order 4500-1105 on file"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T06-inv.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "invoice",
+      "vendor_name": "LANKAGE FASTENERS LTD.",
+      "vendor_tax_id": "736251948 RT0001",
+      "doc_number": "LF-77164",
+      "doc_date": "2022-11-08",
+      "po_number": "4500-1106",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "LF-CT-8",
+          "description": "CABLE TIE BIN (PACK OF 400)",
+          "qty": 420,
+          "uom": "PK",
+          "unit_price": 4.25,
+          "line_total": 510
+        },
+        {
+          "sku": "LF-AN-12",
+          "description": "CONCRETE WEDGE ANCHOR 12IN",
+          "qty": 150,
+          "uom": "EA",
+          "unit_price": 1.95,
+          "line_total": 292.5
+        },
+        {
+          "sku": "LF-W8",
+          "description": "FLAT WASHER M8 (BOX OF 100)",
+          "qty": 10,
+          "uom": "BX",
+          "unit_price": 5.4,
+          "line_total": 54
+        }
+      ],
+      "subtotal": 856.5,
+      "tax_amount": 111.35,
+      "total": 967.85
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 214,
+      "latency_ms": 3367,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "LINE_MATH",
+        "message": "Line 1 (LF-CT-8): 420 × $4.25 = $1785.00, but the invoice says $510.00"
+      },
+      {
+        "code": "PO_NOT_FOUND",
+        "message": "No purchase order 4500-1106 on file"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T07-inv.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "invoice",
+      "vendor_name": "Northbay Industrial Supply",
+      "vendor_tax_id": "784512369 RT0001",
+      "doc_number": "INS-24901",
+      "doc_date": "2026-11-13",
+      "po_number": "4500-1107",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "NB-1001",
+          "description": "Stretch wrap 18in x 1500ft",
+          "qty": 120,
+          "uom": "RL",
+          "unit_price": 24.5,
+          "line_total": 2940
+        },
+        {
+          "sku": "NB-1007",
+          "description": "Thermal pallet labels 4x6 (roll of 500)",
+          "qty": 20,
+          "uom": "RL",
+          "unit_price": 18.75,
+          "line_total": 375
+        }
+      ],
+      "subtotal": 3315,
+      "tax_amount": 430.95,
+      "total": null
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 170,
+      "latency_ms": 2675,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "MISSING_FIELD",
+        "message": "Missing total"
+      },
+      {
+        "code": "PO_NOT_FOUND",
+        "message": "No purchase order 4500-1107 on file"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T08-inv.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "invoice",
+      "vendor_name": "Maple Ridge Packaging Co.",
+      "vendor_tax_id": null,
+      "doc_number": "MRP-0104",
+      "doc_date": "2026-11-14",
+      "po_number": "4500-1108",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "MR-501",
+          "description": "Corrugated box 12x12x12, bundle of 25",
+          "qty": 30,
+          "uom": "PK",
+          "unit_price": 21.25,
+          "line_total": 637.5
+        },
+        {
+          "sku": "MR-502",
+          "description": "Corrugated box 8x12x10, bundle of 25",
+          "qty": 30,
+          "uom": "PK",
+          "unit_price": 26.4,
+          "line_total": 792
+        },
+        {
+          "sku": "MR-610",
+          "description": "Void-fill kraft paper roll",
+          "qty": 6,
+          "uom": "RL",
+          "unit_price": 38,
+          "line_total": 228
+        },
+        {
+          "sku": "MR-801",
+          "description": "Edge protector 36in",
+          "qty": 250,
+          "uom": "EA",
+          "unit_price": 0.85,
+          "line_total": 212.5
+        }
+      ],
+      "subtotal": 9870,
+      "tax_amount": 2431,
+      "total": 12301
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 234,
+      "latency_ms": 4779,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "MISSING_TAX_ID",
+        "message": "No GST/HST registration number on the invoice, so the tax can't be claimed as an input tax credit"
+      },
+      {
+        "code": "SUBTOTAL_MATH",
+        "message": "Lines add up to $1870.00, but the subtotal says $9870.00"
+      },
+      {
+        "code": "TAX_RATE",
+        "message": "Tax $2431.00 isn't 13% of $9870.00 (expected $1283.10)"
+      },
+      {
+        "code": "PO_NOT_FOUND",
+        "message": "No purchase order 4500-1108 on file"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T09-inv.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "invoice",
+      "vendor_name": "LANKFORCE FASTENERS LTD.",
+      "vendor_tax_id": "736251948 RT0001",
+      "doc_number": "LF-77203",
+      "doc_date": "2026-11-15",
+      "po_number": "4500-1109",
+      "currency": null,
+      "lines": [
+        {
+          "sku": "LF-MB-30",
+          "description": "HEX BOLT M8X30 ZINC (BOX OF 100)",
+          "qty": 40,
+          "uom": "BX",
+          "unit_price": 14.6,
+          "line_total": 584
+        },
+        {
+          "sku": "LF-AN-12",
+          "description": "CONCRETE WEDGE ANCHOR 12IN",
+          "qty": 300,
+          "uom": "EA",
+          "unit_price": 1.95,
+          "line_total": 585
+        }
+      ],
+      "subtotal": 1169,
+      "tax_amount": 151.97,
+      "total": 1320.97
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 180,
+      "latency_ms": 3321,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "PO_NOT_FOUND",
+        "message": "No purchase order 4500-1109 on file"
+      }
+    ],
+    "route": "needs_review"
+  },
+  {
+    "file": "T10-inv.pdf",
+    "source": "extracted",
+    "escalated": false,
+    "extracted": {
+      "doc_type": "invoice",
+      "vendor_name": "Northbay Industrial Supply",
+      "vendor_tax_id": "784512369 RT0001",
+      "doc_number": "INS 24958",
+      "doc_date": "2026-11-16",
+      "po_number": "4500-1110",
+      "currency": "CAD",
+      "lines": [
+        {
+          "sku": "NB-3302",
+          "description": "Nitrile gloves, size L (box of 100)",
+          "qty": 60,
+          "uom": "BX",
+          "unit_price": 11.9,
+          "line_total": 714
+        },
+        {
+          "sku": "NB-4100",
+          "description": "Packing tape 2in clear (case of 36)",
+          "qty": 12,
+          "uom": "CS",
+          "unit_price": 52,
+          "line_total": 624
+        },
+        {
+          "sku": "NB-2210",
+          "description": "Safety box cutter, retractable",
+          "qty": 24,
+          "uom": "EA",
+          "unit_price": 6.2,
+          "line_total": 148.8
+        },
+        {
+          "sku": "NB-0007",
+          "description": "Thermal pallet labels 4x6 (roll of 500)",
+          "qty": 6,
+          "uom": "RL",
+          "unit_price": 18.75,
+          "line_total": 112.5
+        }
+      ],
+      "subtotal": 1699.3,
+      "tax_amount": 207.91,
+      "total": 1907.21
+    },
+    "error": null,
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 253,
+      "latency_ms": 3665,
+      "model": "gpt-4.1-mini"
+    },
+    "flags": [
+      {
+        "code": "SUBTOTAL_MATH",
+        "message": "Lines add up to $1599.30, but the subtotal says $1699.30"
+      },
+      {
+        "code": "TAX_RATE",
+        "message": "Tax $207.91 isn't 13% of $1699.30 (expected $220.91)"
+      },
+      {
+        "code": "PO_NOT_FOUND",
+        "message": "No purchase order 4500-1110 on file"
+      }
+    ],
+    "route": "needs_review"
+  }
+]

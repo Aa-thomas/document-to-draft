@@ -1,0 +1,38 @@
+{
+  "file": "T07-inv.pdf",
+  "transaction": "T07",
+  "expected_flags": [
+    "QTY_EXCEEDS_PO"
+  ],
+  "trap_note": "Invoice bills 120 rolls of NB-1001; PO ordered and slip shipped 100",
+  "data": {
+    "doc_type": "invoice",
+    "vendor_name": "Northbay Industrial Supply",
+    "vendor_tax_id": "784512369 RT0001",
+    "doc_number": "NIS-24901",
+    "doc_date": "2026-11-13",
+    "po_number": "4500-1107",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "NB-1001",
+        "description": "Stretch wrap 18in x 1500ft",
+        "qty": 120,
+        "uom": "RL",
+        "unit_price": 24.5,
+        "line_total": 2940
+      },
+      {
+        "sku": "NB-1007",
+        "description": "Thermal pallet labels 4x6 (roll of 500)",
+        "qty": 20,
+        "uom": "RL",
+        "unit_price": 18.75,
+        "line_total": 375
+      }
+    ],
+    "subtotal": 3315,
+    "tax_amount": 430.95,
+    "total": 3745.95
+  }
+}

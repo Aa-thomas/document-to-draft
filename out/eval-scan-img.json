@@ -1,0 +1,761 @@
+{
+  "set": "scan-img",
+  "model": "gpt-4.1-mini",
+  "escalated": 0,
+  "po_source": "document",
+  "run_at": "2026-12-02T03:10:09.334Z",
+  "documents": 30,
+  "field_accuracy": 0.8615916955017301,
+  "fields_scored": 578,
+  "fields_correct": 498,
+  "silent_errors": 4,
+  "silent_money_errors": 1,
+  "trap_docs_auto_approved": 0,
+  "silent_error_docs": [
+    {
+      "file": "T04-po.pdf",
+      "misses": 1,
+      "money_or_qty": 0
+    },
+    {
+      "file": "T06-po.pdf",
+      "misses": 5,
+      "money_or_qty": 1
+    },
+    {
+      "file": "T07-po.pdf",
+      "misses": 1,
+      "money_or_qty": 0
+    },
+    {
+      "file": "T01-slip.pdf",
+      "misses": 2,
+      "money_or_qty": 0
+    }
+  ],
+  "trap_docs_routed_to_review": 5,
+  "traps_caught": 3,
+  "traps": 5,
+  "clean_docs": 25,
+  "clean_docs_false_flagged": 18,
+  "routed_to_review": 23,
+  "extraction_errors": 0,
+  "cost_usd_total": 0.026344,
+  "cost_usd_per_doc": 0.0008781333333333333,
+  "tokens_in": 42360,
+  "tokens_out": 5875,
+  "latency_ms_p50": 3601,
+  "latency_ms_p95": 4966,
+  "per_field": {
+    "doc_type": {
+      "accuracy": 1,
+      "n": 30
+    },
+    "vendor_name": {
+      "accuracy": 0.8333333333333334,
+      "n": 30
+    },
+    "doc_number": {
+      "accuracy": 0.5666666666666667,
+      "n": 30
+    },
+    "doc_date": {
+      "accuracy": 0.9333333333333333,
+      "n": 30
+    },
+    "po_number": {
+      "accuracy": 0.7,
+      "n": 30
+    },
+    "subtotal": {
+      "accuracy": 0.8,
+      "n": 20
+    },
+    "line.sku": {
+      "accuracy": 0.7011494252873564,
+      "n": 87
+    },
+    "line.qty": {
+      "accuracy": 1,
+      "n": 87
+    },
+    "line.uom": {
+      "accuracy": 0.9770114942528736,
+      "n": 87
+    },
+    "line.unit_price": {
+      "accuracy": 0.9137931034482759,
+      "n": 58
+    },
+    "line.line_total": {
+      "accuracy": 0.9310344827586207,
+      "n": 58
+    },
+    "line_count": {
+      "accuracy": 0,
+      "n": 1
+    },
+    "vendor_tax_id": {
+      "accuracy": 0.4,
+      "n": 10
+    },
+    "tax_amount": {
+      "accuracy": 0.9,
+      "n": 10
+    },
+    "total": {
+      "accuracy": 0.8,
+      "n": 10
+    }
+  },
+  "traps_detail": [
+    {
+      "file": "T09-slip.pdf",
+      "note": "Slip lists LF-AN-12 as 300 BX; PO ordered 300 EA",
+      "caught": false,
+      "flags": [
+        "MISSING_FIELD",
+        "PO_NOT_FOUND"
+      ]
+    },
+    {
+      "file": "T03-inv.pdf",
+      "note": "Line 4 billed $309.00; 200 x $1.95 = $390.00 (transposed digits)",
+      "caught": true,
+      "flags": [
+        "LINE_MATH",
+        "SKU_NOT_ON_PO",
+        "SKU_NOT_ON_PO",
+        "SKU_NOT_ON_PO",
+        "SKU_NOT_ON_PO"
+      ]
+    },
+    {
+      "file": "T05-inv.pdf",
+      "note": "Invoice number MRP-0093 was already used on T02",
+      "caught": true,
+      "flags": [
+        "MISSING_FIELD",
+        "TAX_RATE",
+        "DUPLICATE_INVOICE"
+      ]
+    },
+    {
+      "file": "T07-inv.pdf",
+      "note": "Invoice bills 120 rolls of NB-1001; PO ordered and slip shipped 100",
+      "caught": false,
+      "flags": [
+        "SKU_NOT_ON_PO",
+        "SKU_NOT_ON_PO"
+      ]
+    },
+    {
+      "file": "T08-inv.pdf",
+      "note": "Vendor GST/HST number missing from invoice",
+      "caught": true,
+      "flags": [
+        "MISSING_FIELD",
+        "MISSING_TAX_ID"
+      ]
+    }
+  ],
+  "false_flags": [
+    {
+      "file": "T01-po.pdf",
+      "codes": [
+        "LINE_MATH"
+      ]
+    },
+    {
+      "file": "T03-po.pdf",
+      "codes": [
+        "LINE_MATH",
+        "LINE_MATH"
+      ]
+    },
+    {
+      "file": "T05-po.pdf",
+      "codes": [
+        "LINE_MATH"
+      ]
+    },
+    {
+      "file": "T09-po.pdf",
+      "codes": [
+        "LINE_MATH",
+        "SUBTOTAL_MATH"
+      ]
+    },
+    {
+      "file": "T10-po.pdf",
+      "codes": [
+        "LINE_MATH"
+      ]
+    },
+    {
+      "file": "T02-slip.pdf",
+      "codes": [
+        "MISSING_FIELD"
+      ]
+    },
+    {
+      "file": "T03-slip.pdf",
+      "codes": [
+        "SKU_NOT_ON_PO"
+      ]
+    },
+    {
+      "file": "T04-slip.pdf",
+      "codes": [
+        "PO_NOT_FOUND"
+      ]
+    },
+    {
+      "file": "T05-slip.pdf",
+      "codes": [
+        "MISSING_FIELD"
+      ]
+    },
+    {
+      "file": "T06-slip.pdf",
+      "codes": [
+        "PO_NOT_FOUND"
+      ]
+    },
+    {
+      "file": "T07-slip.pdf",
+      "codes": [
+        "SKU_NOT_ON_PO",
+        "SKU_NOT_ON_PO"
+      ]
+    },
+    {
+      "file": "T10-slip.pdf",
+      "codes": [
+        "PO_NOT_FOUND"
+      ]
+    },
+    {
+      "file": "T01-inv.pdf",
+      "codes": [
+        "PRICE_MISMATCH"
+      ]
+    },
+    {
+      "file": "T02-inv.pdf",
+      "codes": [
+        "MISSING_FIELD"
+      ]
+    },
+    {
+      "file": "T04-inv.pdf",
+      "codes": [
+        "SKU_NOT_ON_PO",
+        "SKU_NOT_ON_PO"
+      ]
+    },
+    {
+      "file": "T06-inv.pdf",
+      "codes": [
+        "PO_NOT_FOUND"
+      ]
+    },
+    {
+      "file": "T09-inv.pdf",
+      "codes": [
+        "TOTAL_MATH",
+        "PO_NOT_FOUND"
+      ]
+    },
+    {
+      "file": "T10-inv.pdf",
+      "codes": [
+        "MISSING_TAX_ID",
+        "SUBTOTAL_MATH",
+        "PO_NOT_FOUND"
+      ]
+    }
+  ],
+  "field_misses": [
+    {
+      "file": "T01-po.pdf",
+      "field": "vendor_name",
+      "expected": "Northbay Industrial Supply",
+      "got": "Northway Industrial Supply"
+    },
+    {
+      "file": "T01-po.pdf",
+      "field": "line.unit_price",
+      "expected": 24.5,
+      "got": 24.59
+    },
+    {
+      "file": "T03-po.pdf",
+      "field": "subtotal",
+      "expected": 1085,
+      "got": 1085.6
+    },
+    {
+      "file": "T03-po.pdf",
+      "field": "line.unit_price",
+      "expected": 14.6,
+      "got": 4.6
+    },
+    {
+      "file": "T03-po.pdf",
+      "field": "line.line_total",
+      "expected": 195,
+      "got": 195.6
+    },
+    {
+      "file": "T03-po.pdf",
+      "field": "line.sku",
+      "expected": "LF-W8",
+      "got": "LF-W6"
+    },
+    {
+      "file": "T04-po.pdf",
+      "field": "vendor_name",
+      "expected": "Northbay Industrial Supply",
+      "got": "Northway Industrial Supply"
+    },
+    {
+      "file": "T05-po.pdf",
+      "field": "subtotal",
+      "expected": 1443,
+      "got": 1443.9
+    },
+    {
+      "file": "T05-po.pdf",
+      "field": "line.line_total",
+      "expected": 387,
+      "got": 387.9
+    },
+    {
+      "file": "T06-po.pdf",
+      "field": "doc_number",
+      "expected": "4500-1106",
+      "got": "4900-1106"
+    },
+    {
+      "file": "T06-po.pdf",
+      "field": "po_number",
+      "expected": "4500-1106",
+      "got": "4900-1106"
+    },
+    {
+      "file": "T06-po.pdf",
+      "field": "subtotal",
+      "expected": 856.5,
+      "got": null
+    },
+    {
+      "file": "T06-po.pdf",
+      "field": "line.sku",
+      "expected": "LF-AN-12",
+      "got": "LF-N4-12"
+    },
+    {
+      "file": "T06-po.pdf",
+      "field": "line.sku",
+      "expected": "LF-W8",
+      "got": "LF-W6"
+    },
+    {
+      "file": "T07-po.pdf",
+      "field": "vendor_name",
+      "expected": "Northbay Industrial Supply",
+      "got": "Northway Industrial Supply"
+    },
+    {
+      "file": "T09-po.pdf",
+      "field": "doc_number",
+      "expected": "4500-1109",
+      "got": "4900-1100"
+    },
+    {
+      "file": "T09-po.pdf",
+      "field": "po_number",
+      "expected": "4500-1109",
+      "got": "4900-1100"
+    },
+    {
+      "file": "T09-po.pdf",
+      "field": "line.unit_price",
+      "expected": 14.6,
+      "got": 4.6
+    },
+    {
+      "file": "T09-po.pdf",
+      "field": "line.sku",
+      "expected": "LF-AN-12",
+      "got": "LF-AW-12"
+    },
+    {
+      "file": "T09-po.pdf",
+      "field": "line_count",
+      "expected": 2,
+      "got": 3
+    },
+    {
+      "file": "T10-po.pdf",
+      "field": "vendor_name",
+      "expected": "Northbay Industrial Supply",
+      "got": "Northway Industrial Supply"
+    },
+    {
+      "file": "T10-po.pdf",
+      "field": "doc_number",
+      "expected": "4500-1110",
+      "got": "4900-1110"
+    },
+    {
+      "file": "T10-po.pdf",
+      "field": "po_number",
+      "expected": "4500-1110",
+      "got": "4900-1110"
+    },
+    {
+      "file": "T10-po.pdf",
+      "field": "subtotal",
+      "expected": 1599.3,
+      "got": 1600
+    },
+    {
+      "file": "T10-po.pdf",
+      "field": "line.unit_price",
+      "expected": 6.2,
+      "got": 6.25
+    },
+    {
+      "file": "T10-po.pdf",
+      "field": "line.line_total",
+      "expected": 148.8,
+      "got": 149.5
+    },
+    {
+      "file": "T01-slip.pdf",
+      "field": "doc_number",
+      "expected": "PS-30411",
+      "got": "PS-30511"
+    },
+    {
+      "file": "T01-slip.pdf",
+      "field": "doc_date",
+      "expected": "2026-11-05",
+      "got": null
+    },
+    {
+      "file": "T02-slip.pdf",
+      "field": "po_number",
+      "expected": "4500-1102",
+      "got": null
+    },
+    {
+      "file": "T03-slip.pdf",
+      "field": "doc_number",
+      "expected": "LS-55102",
+      "got": "24-15103"
+    },
+    {
+      "file": "T04-slip.pdf",
+      "field": "doc_number",
+      "expected": "PS-30458",
+      "got": "PS-3058"
+    },
+    {
+      "file": "T04-slip.pdf",
+      "field": "doc_date",
+      "expected": "2026-11-07",
+      "got": null
+    },
+    {
+      "file": "T04-slip.pdf",
+      "field": "po_number",
+      "expected": "4500-1104",
+      "got": "4508-1104"
+    },
+    {
+      "file": "T04-slip.pdf",
+      "field": "line.sku",
+      "expected": "NB-2210",
+      "got": "NS-2210"
+    },
+    {
+      "file": "T04-slip.pdf",
+      "field": "line.sku",
+      "expected": "NB-4100",
+      "got": "NS-4100"
+    },
+    {
+      "file": "T04-slip.pdf",
+      "field": "line.uom",
+      "expected": "CS",
+      "got": "GS"
+    },
+    {
+      "file": "T05-slip.pdf",
+      "field": "po_number",
+      "expected": "4500-1105",
+      "got": null
+    },
+    {
+      "file": "T05-slip.pdf",
+      "field": "line.sku",
+      "expected": "MR-720",
+      "got": "MR-760"
+    },
+    {
+      "file": "T06-slip.pdf",
+      "field": "doc_number",
+      "expected": "LS-55139",
+      "got": "14-95129"
+    },
+    {
+      "file": "T06-slip.pdf",
+      "field": "line.sku",
+      "expected": "LF-AN-12",
+      "got": "LF-AN-42"
+    },
+    {
+      "file": "T07-slip.pdf",
+      "field": "line.sku",
+      "expected": "NB-1001",
+      "got": "NS-1001"
+    },
+    {
+      "file": "T07-slip.pdf",
+      "field": "line.sku",
+      "expected": "NB-1007",
+      "got": "NS-1007"
+    },
+    {
+      "file": "T09-slip.pdf",
+      "field": "doc_number",
+      "expected": "LS-55188",
+      "got": null
+    },
+    {
+      "file": "T09-slip.pdf",
+      "field": "line.sku",
+      "expected": "LF-AN-12",
+      "got": "LF-AN-42"
+    },
+    {
+      "file": "T01-inv.pdf",
+      "field": "vendor_tax_id",
+      "expected": "784512369 RT0001",
+      "got": "786512369 RT0001"
+    },
+    {
+      "file": "T01-inv.pdf",
+      "field": "doc_number",
+      "expected": "NIS-24817",
+      "got": "INS-24817"
+    },
+    {
+      "file": "T02-inv.pdf",
+      "field": "vendor_tax_id",
+      "expected": "812345674 RT0001",
+      "got": "812346674 RT0001"
+    },
+    {
+      "file": "T02-inv.pdf",
+      "field": "po_number",
+      "expected": "4500-1102",
+      "got": null
+    },
+    {
+      "file": "T03-inv.pdf",
+      "field": "line.sku",
+      "expected": "LF-M8-30",
+      "got": null
+    },
+    {
+      "file": "T03-inv.pdf",
+      "field": "line.sku",
+      "expected": "LF-M8-N",
+      "got": null
+    },
+    {
+      "file": "T03-inv.pdf",
+      "field": "line.sku",
+      "expected": "LF-W8",
+      "got": null
+    },
+    {
+      "file": "T03-inv.pdf",
+      "field": "line.sku",
+      "expected": "LF-AN-12",
+      "got": null
+    },
+    {
+      "file": "T04-inv.pdf",
+      "field": "vendor_tax_id",
+      "expected": "784512369 RT0001",
+      "got": "RT0001"
+    },
+    {
+      "file": "T04-inv.pdf",
+      "field": "doc_number",
+      "expected": "NIS-24852",
+      "got": "INS 24852"
+    },
+    {
+      "file": "T04-inv.pdf",
+      "field": "line.sku",
+      "expected": "NB-2210",
+      "got": "NS-2210"
+    },
+    {
+      "file": "T04-inv.pdf",
+      "field": "line.sku",
+      "expected": "NB-4100",
+      "got": "NS-4100"
+    },
+    {
+      "file": "T05-inv.pdf",
+      "field": "vendor_tax_id",
+      "expected": "812345674 RT0001",
+      "got": "812346674 RT0001"
+    },
+    {
+      "file": "T05-inv.pdf",
+      "field": "po_number",
+      "expected": "4500-1105",
+      "got": null
+    },
+    {
+      "file": "T05-inv.pdf",
+      "field": "tax_amount",
+      "expected": 187.59,
+      "got": 187.5
+    },
+    {
+      "file": "T05-inv.pdf",
+      "field": "total",
+      "expected": 1630.59,
+      "got": 1630.5
+    },
+    {
+      "file": "T06-inv.pdf",
+      "field": "line.sku",
+      "expected": "LF-CT-8",
+      "got": "LF-GT-3"
+    },
+    {
+      "file": "T07-inv.pdf",
+      "field": "vendor_tax_id",
+      "expected": "784512369 RT0001",
+      "got": "785412369 RT0001"
+    },
+    {
+      "file": "T07-inv.pdf",
+      "field": "doc_number",
+      "expected": "NIS-24901",
+      "got": "INS-24901"
+    },
+    {
+      "file": "T07-inv.pdf",
+      "field": "line.sku",
+      "expected": "NB-1001",
+      "got": "NS-1001"
+    },
+    {
+      "file": "T07-inv.pdf",
+      "field": "line.sku",
+      "expected": "NB-1007",
+      "got": "NS-1007"
+    },
+    {
+      "file": "T08-inv.pdf",
+      "field": "doc_number",
+      "expected": "MRP-0104",
+      "got": "MRP-0704"
+    },
+    {
+      "file": "T08-inv.pdf",
+      "field": "po_number",
+      "expected": "4500-1108",
+      "got": null
+    },
+    {
+      "file": "T08-inv.pdf",
+      "field": "line.sku",
+      "expected": "MR-501",
+      "got": "MRP-501"
+    },
+    {
+      "file": "T08-inv.pdf",
+      "field": "line.sku",
+      "expected": "MR-502",
+      "got": "MRP-602"
+    },
+    {
+      "file": "T08-inv.pdf",
+      "field": "line.sku",
+      "expected": "MR-610",
+      "got": "MRP-610"
+    },
+    {
+      "file": "T08-inv.pdf",
+      "field": "line.uom",
+      "expected": "RL",
+      "got": "PK"
+    },
+    {
+      "file": "T08-inv.pdf",
+      "field": "line.sku",
+      "expected": "MR-801",
+      "got": "MRP-801"
+    },
+    {
+      "file": "T09-inv.pdf",
+      "field": "total",
+      "expected": 1320.97,
+      "got": 1319.97
+    },
+    {
+      "file": "T09-inv.pdf",
+      "field": "line.sku",
+      "expected": "LF-M8-30",
+      "got": null
+    },
+    {
+      "file": "T09-inv.pdf",
+      "field": "line.sku",
+      "expected": "LF-AN-12",
+      "got": null
+    },
+    {
+      "file": "T10-inv.pdf",
+      "field": "vendor_name",
+      "expected": "Northbay Industrial Supply",
+      "got": "Harbourline Distribution Inc."
+    },
+    {
+      "file": "T10-inv.pdf",
+      "field": "vendor_tax_id",
+      "expected": "784512369 RT0001",
+      "got": null
+    },
+    {
+      "file": "T10-inv.pdf",
+      "field": "doc_number",
+      "expected": "NIS-24958",
+      "got": "LNS 24958"
+    },
+    {
+      "file": "T10-inv.pdf",
+      "field": "line.unit_price",
+      "expected": 11.9,
+      "got": 1.9
+    },
+    {
+      "file": "T10-inv.pdf",
+      "field": "line.line_total",
+      "expected": 714,
+      "got": 114
+    }
+  ]
+}

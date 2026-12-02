@@ -1,0 +1,36 @@
+{
+  "file": "T09-po.pdf",
+  "transaction": "T09",
+  "expected_flags": [],
+  "trap_note": null,
+  "data": {
+    "doc_type": "purchase_order",
+    "vendor_name": "Lakeshore Fasteners Ltd.",
+    "vendor_tax_id": null,
+    "doc_number": "4500-1109",
+    "doc_date": "2026-11-11",
+    "po_number": "4500-1109",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "LF-M8-30",
+        "description": "Hex bolt M8x30 zinc (box of 100)",
+        "qty": 40,
+        "uom": "BX",
+        "unit_price": 14.6,
+        "line_total": 584
+      },
+      {
+        "sku": "LF-AN-12",
+        "description": "Concrete wedge anchor 1/2in",
+        "qty": 300,
+        "uom": "EA",
+        "unit_price": 1.95,
+        "line_total": 585
+      }
+    ],
+    "subtotal": 1169,
+    "tax_amount": null,
+    "total": null
+  }
+}

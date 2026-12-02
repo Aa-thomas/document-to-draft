@@ -1,0 +1,52 @@
+{
+  "file": "T10-inv.pdf",
+  "transaction": "T10",
+  "expected_flags": [],
+  "trap_note": null,
+  "data": {
+    "doc_type": "invoice",
+    "vendor_name": "Northbay Industrial Supply",
+    "vendor_tax_id": "784512369 RT0001",
+    "doc_number": "NIS-24958",
+    "doc_date": "2026-11-16",
+    "po_number": "4500-1110",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "NB-3302",
+        "description": "Nitrile gloves, size L (box of 100)",
+        "qty": 60,
+        "uom": "BX",
+        "unit_price": 11.9,
+        "line_total": 714
+      },
+      {
+        "sku": "NB-4100",
+        "description": "Packing tape 2in clear (case of 36)",
+        "qty": 12,
+        "uom": "CS",
+        "unit_price": 52,
+        "line_total": 624
+      },
+      {
+        "sku": "NB-2210",
+        "description": "Safety box cutter, retractable",
+        "qty": 24,
+        "uom": "EA",
+        "unit_price": 6.2,
+        "line_total": 148.8
+      },
+      {
+        "sku": "NB-1007",
+        "description": "Thermal pallet labels 4x6 (roll of 500)",
+        "qty": 6,
+        "uom": "RL",
+        "unit_price": 18.75,
+        "line_total": 112.5
+      }
+    ],
+    "subtotal": 1599.3,
+    "tax_amount": 207.91,
+    "total": 1807.21
+  }
+}

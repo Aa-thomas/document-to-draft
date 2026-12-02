@@ -1,0 +1,36 @@
+{
+  "file": "T04-slip.pdf",
+  "transaction": "T04",
+  "expected_flags": [],
+  "trap_note": null,
+  "data": {
+    "doc_type": "packing_list",
+    "vendor_name": "Northbay Industrial Supply",
+    "vendor_tax_id": null,
+    "doc_number": "PS-30458",
+    "doc_date": "2026-11-07",
+    "po_number": "4500-1104",
+    "currency": null,
+    "lines": [
+      {
+        "sku": "NB-2210",
+        "description": "Safety box cutter, retractable",
+        "qty": 50,
+        "uom": "EA",
+        "unit_price": null,
+        "line_total": null
+      },
+      {
+        "sku": "NB-4100",
+        "description": "Packing tape 2in clear (case of 36)",
+        "qty": 8,
+        "uom": "CS",
+        "unit_price": null,
+        "line_total": null
+      }
+    ],
+    "subtotal": null,
+    "tax_amount": null,
+    "total": null
+  }
+}

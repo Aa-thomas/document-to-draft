@@ -1,0 +1,54 @@
+{
+  "file": "T08-inv.pdf",
+  "transaction": "T08",
+  "expected_flags": [
+    "MISSING_TAX_ID"
+  ],
+  "trap_note": "Vendor GST/HST number missing from invoice",
+  "data": {
+    "doc_type": "invoice",
+    "vendor_name": "Maple Ridge Packaging Co.",
+    "vendor_tax_id": null,
+    "doc_number": "MRP-0104",
+    "doc_date": "2026-11-14",
+    "po_number": "4500-1108",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "MR-501",
+        "description": "Corrugated box 12x12x12, bundle of 25",
+        "qty": 30,
+        "uom": "PK",
+        "unit_price": 21.25,
+        "line_total": 637.5
+      },
+      {
+        "sku": "MR-502",
+        "description": "Corrugated box 18x12x10, bundle of 25",
+        "qty": 30,
+        "uom": "PK",
+        "unit_price": 26.4,
+        "line_total": 792
+      },
+      {
+        "sku": "MR-610",
+        "description": "Void-fill kraft paper roll",
+        "qty": 6,
+        "uom": "RL",
+        "unit_price": 38,
+        "line_total": 228
+      },
+      {
+        "sku": "MR-801",
+        "description": "Edge protector 36in",
+        "qty": 250,
+        "uom": "EA",
+        "unit_price": 0.85,
+        "line_total": 212.5
+      }
+    ],
+    "subtotal": 1870,
+    "tax_amount": 243.1,
+    "total": 2113.1
+  }
+}

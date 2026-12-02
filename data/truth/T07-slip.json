@@ -1,0 +1,36 @@
+{
+  "file": "T07-slip.pdf",
+  "transaction": "T07",
+  "expected_flags": [],
+  "trap_note": null,
+  "data": {
+    "doc_type": "packing_list",
+    "vendor_name": "Northbay Industrial Supply",
+    "vendor_tax_id": null,
+    "doc_number": "PS-30502",
+    "doc_date": "2026-11-12",
+    "po_number": "4500-1107",
+    "currency": null,
+    "lines": [
+      {
+        "sku": "NB-1001",
+        "description": "Stretch wrap 18in x 1500ft",
+        "qty": 100,
+        "uom": "RL",
+        "unit_price": null,
+        "line_total": null
+      },
+      {
+        "sku": "NB-1007",
+        "description": "Thermal pallet labels 4x6 (roll of 500)",
+        "qty": 20,
+        "uom": "RL",
+        "unit_price": null,
+        "line_total": null
+      }
+    ],
+    "subtotal": null,
+    "tax_amount": null,
+    "total": null
+  }
+}

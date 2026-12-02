@@ -1,0 +1,485 @@
+{
+  "set": "fax-full",
+  "model": "gpt-4.1-mini+gpt-4.1, gpt-4.1-mini",
+  "escalated": 18,
+  "po_source": "erp",
+  "run_at": "2026-12-02T03:10:09.870Z",
+  "documents": 30,
+  "field_accuracy": 0.8817204301075269,
+  "fields_scored": 372,
+  "fields_correct": 328,
+  "silent_errors": 5,
+  "silent_money_errors": 1,
+  "trap_docs_auto_approved": 0,
+  "silent_error_docs": [
+    {
+      "file": "T04-slip.pdf",
+      "misses": 1,
+      "money_or_qty": 0
+    },
+    {
+      "file": "T05-slip.pdf",
+      "misses": 1,
+      "money_or_qty": 0
+    },
+    {
+      "file": "T06-slip.pdf",
+      "misses": 4,
+      "money_or_qty": 2
+    },
+    {
+      "file": "T08-slip.pdf",
+      "misses": 1,
+      "money_or_qty": 0
+    },
+    {
+      "file": "T01-inv.pdf",
+      "misses": 1,
+      "money_or_qty": 0
+    }
+  ],
+  "trap_docs_routed_to_review": 5,
+  "traps_caught": 3,
+  "traps": 5,
+  "clean_docs": 15,
+  "clean_docs_false_flagged": 10,
+  "routed_to_review": 15,
+  "extraction_errors": 0,
+  "cost_usd_total": 0.0940928,
+  "cost_usd_per_doc": 0.00470464,
+  "tokens_in": 49444,
+  "tokens_out": 7977,
+  "latency_ms_p50": 5430,
+  "latency_ms_p95": 8677,
+  "per_field": {
+    "doc_type": {
+      "accuracy": 1,
+      "n": 20
+    },
+    "vendor_name": {
+      "accuracy": 0.7,
+      "n": 20
+    },
+    "doc_number": {
+      "accuracy": 0.4,
+      "n": 20
+    },
+    "doc_date": {
+      "accuracy": 0.95,
+      "n": 20
+    },
+    "po_number": {
+      "accuracy": 0.55,
+      "n": 20
+    },
+    "line.sku": {
+      "accuracy": 0.8793103448275862,
+      "n": 58
+    },
+    "line.qty": {
+      "accuracy": 0.9482758620689655,
+      "n": 58
+    },
+    "line.uom": {
+      "accuracy": 1,
+      "n": 58
+    },
+    "vendor_tax_id": {
+      "accuracy": 0.5,
+      "n": 10
+    },
+    "subtotal": {
+      "accuracy": 1,
+      "n": 10
+    },
+    "tax_amount": {
+      "accuracy": 1,
+      "n": 10
+    },
+    "total": {
+      "accuracy": 1,
+      "n": 10
+    },
+    "line.unit_price": {
+      "accuracy": 1,
+      "n": 29
+    },
+    "line.line_total": {
+      "accuracy": 0.9655172413793104,
+      "n": 29
+    }
+  },
+  "traps_detail": [
+    {
+      "file": "T09-slip.pdf",
+      "note": "Slip lists LF-AN-12 as 300 BX; PO ordered 300 EA",
+      "caught": true,
+      "flags": [
+        "UOM_MISMATCH"
+      ]
+    },
+    {
+      "file": "T03-inv.pdf",
+      "note": "Line 4 billed $309.00; 200 x $1.95 = $390.00 (transposed digits)",
+      "caught": false,
+      "flags": [
+        "SUBTOTAL_MATH",
+        "PO_NOT_FOUND"
+      ]
+    },
+    {
+      "file": "T05-inv.pdf",
+      "note": "Invoice number MRP-0093 was already used on T02",
+      "caught": true,
+      "flags": [
+        "DUPLICATE_INVOICE",
+        "PO_NOT_FOUND"
+      ]
+    },
+    {
+      "file": "T07-inv.pdf",
+      "note": "Invoice bills 120 rolls of NB-1001; PO ordered and slip shipped 100",
+      "caught": false,
+      "flags": [
+        "PO_NOT_FOUND"
+      ]
+    },
+    {
+      "file": "T08-inv.pdf",
+      "note": "Vendor GST/HST number missing from invoice",
+      "caught": true,
+      "flags": [
+        "MISSING_TAX_ID",
+        "PO_NOT_FOUND"
+      ]
+    }
+  ],
+  "false_flags": [
+    {
+      "file": "T01-slip.pdf",
+      "codes": [
+        "SKU_NOT_ON_PO"
+      ]
+    },
+    {
+      "file": "T02-slip.pdf",
+      "codes": [
+        "SKU_NOT_ON_PO"
+      ]
+    },
+    {
+      "file": "T03-slip.pdf",
+      "codes": [
+        "SKU_NOT_ON_PO"
+      ]
+    },
+    {
+      "file": "T07-slip.pdf",
+      "codes": [
+        "SKU_NOT_ON_PO"
+      ]
+    },
+    {
+      "file": "T10-slip.pdf",
+      "codes": [
+        "SKU_NOT_ON_PO"
+      ]
+    },
+    {
+      "file": "T02-inv.pdf",
+      "codes": [
+        "PO_NOT_FOUND"
+      ]
+    },
+    {
+      "file": "T04-inv.pdf",
+      "codes": [
+        "PO_NOT_FOUND"
+      ]
+    },
+    {
+      "file": "T06-inv.pdf",
+      "codes": [
+        "PO_NOT_FOUND"
+      ]
+    },
+    {
+      "file": "T09-inv.pdf",
+      "codes": [
+        "PO_NOT_FOUND"
+      ]
+    },
+    {
+      "file": "T10-inv.pdf",
+      "codes": [
+        "PO_NOT_FOUND"
+      ]
+    }
+  ],
+  "field_misses": [
+    {
+      "file": "T01-slip.pdf",
+      "field": "line.sku",
+      "expected": "NB-1007",
+      "got": "NB-7007"
+    },
+    {
+      "file": "T02-slip.pdf",
+      "field": "doc_number",
+      "expected": "MR-SLP-2207",
+      "got": "MR-SLP-2807"
+    },
+    {
+      "file": "T02-slip.pdf",
+      "field": "line.sku",
+      "expected": "MR-610",
+      "got": "MR-600"
+    },
+    {
+      "file": "T02-slip.pdf",
+      "field": "line.qty",
+      "expected": 10,
+      "got": 80
+    },
+    {
+      "file": "T03-slip.pdf",
+      "field": "vendor_name",
+      "expected": "Lakeshore Fasteners Ltd.",
+      "got": "Lakeside Fasteners Ltd."
+    },
+    {
+      "file": "T03-slip.pdf",
+      "field": "doc_number",
+      "expected": "LS-55102",
+      "got": "15-59102"
+    },
+    {
+      "file": "T03-slip.pdf",
+      "field": "line.sku",
+      "expected": "LF-AN-12",
+      "got": "LF-N-12"
+    },
+    {
+      "file": "T04-slip.pdf",
+      "field": "doc_date",
+      "expected": "2026-11-07",
+      "got": "2023-11-07"
+    },
+    {
+      "file": "T05-slip.pdf",
+      "field": "doc_number",
+      "expected": "MR-SLP-2231",
+      "got": "MR-SLB-3231"
+    },
+    {
+      "file": "T06-slip.pdf",
+      "field": "vendor_name",
+      "expected": "Lakeshore Fasteners Ltd.",
+      "got": "LANGUAGE FASTENERS LTD."
+    },
+    {
+      "file": "T06-slip.pdf",
+      "field": "doc_number",
+      "expected": "LS-55139",
+      "got": "B-56339"
+    },
+    {
+      "file": "T06-slip.pdf",
+      "field": "line.qty",
+      "expected": 120,
+      "got": 20
+    },
+    {
+      "file": "T06-slip.pdf",
+      "field": "line.qty",
+      "expected": 150,
+      "got": 50
+    },
+    {
+      "file": "T07-slip.pdf",
+      "field": "line.sku",
+      "expected": "NB-1007",
+      "got": "NB-7007"
+    },
+    {
+      "file": "T08-slip.pdf",
+      "field": "doc_number",
+      "expected": "MR-SLP-2260",
+      "got": "MR-SLB-2960"
+    },
+    {
+      "file": "T09-slip.pdf",
+      "field": "vendor_name",
+      "expected": "Lakeshore Fasteners Ltd.",
+      "got": "LANFORD FASTENERS LTD."
+    },
+    {
+      "file": "T09-slip.pdf",
+      "field": "doc_number",
+      "expected": "LS-55188",
+      "got": "12-59588"
+    },
+    {
+      "file": "T10-slip.pdf",
+      "field": "line.sku",
+      "expected": "NB-4100",
+      "got": "NB-4700"
+    },
+    {
+      "file": "T01-inv.pdf",
+      "field": "doc_number",
+      "expected": "NIS-24817",
+      "got": "INS-26817"
+    },
+    {
+      "file": "T02-inv.pdf",
+      "field": "vendor_tax_id",
+      "expected": "812345674 RT0001",
+      "got": "812356174 RT0001"
+    },
+    {
+      "file": "T02-inv.pdf",
+      "field": "po_number",
+      "expected": "4500-1102",
+      "got": "6300-102"
+    },
+    {
+      "file": "T03-inv.pdf",
+      "field": "vendor_name",
+      "expected": "Lakeshore Fasteners Ltd.",
+      "got": "LANDCORE FASTENERS LTD."
+    },
+    {
+      "file": "T03-inv.pdf",
+      "field": "vendor_tax_id",
+      "expected": "736251948 RT0001",
+      "got": "736251944 RT0001"
+    },
+    {
+      "file": "T03-inv.pdf",
+      "field": "doc_number",
+      "expected": "LF-77120",
+      "got": "LF-17120"
+    },
+    {
+      "file": "T03-inv.pdf",
+      "field": "po_number",
+      "expected": "4500-1103",
+      "got": "4590-1103"
+    },
+    {
+      "file": "T03-inv.pdf",
+      "field": "line.line_total",
+      "expected": 309,
+      "got": 390
+    },
+    {
+      "file": "T04-inv.pdf",
+      "field": "vendor_tax_id",
+      "expected": "784512369 RT0001",
+      "got": "784513269 RT0001"
+    },
+    {
+      "file": "T04-inv.pdf",
+      "field": "po_number",
+      "expected": "4500-1104",
+      "got": "600-1104"
+    },
+    {
+      "file": "T05-inv.pdf",
+      "field": "vendor_tax_id",
+      "expected": "812345674 RT0001",
+      "got": "812356574 RT0001"
+    },
+    {
+      "file": "T05-inv.pdf",
+      "field": "po_number",
+      "expected": "4500-1105",
+      "got": "4500-105"
+    },
+    {
+      "file": "T06-inv.pdf",
+      "field": "vendor_name",
+      "expected": "Lakeshore Fasteners Ltd.",
+      "got": "LANDCORE FASTENERS LTD."
+    },
+    {
+      "file": "T06-inv.pdf",
+      "field": "doc_number",
+      "expected": "LF-77164",
+      "got": "LF-17164"
+    },
+    {
+      "file": "T06-inv.pdf",
+      "field": "po_number",
+      "expected": "4500-1106",
+      "got": "4509-1106"
+    },
+    {
+      "file": "T07-inv.pdf",
+      "field": "vendor_tax_id",
+      "expected": "784512369 RT0001",
+      "got": "784513269 RT0001"
+    },
+    {
+      "file": "T07-inv.pdf",
+      "field": "doc_number",
+      "expected": "NIS-24901",
+      "got": "24901"
+    },
+    {
+      "file": "T07-inv.pdf",
+      "field": "po_number",
+      "expected": "4500-1107",
+      "got": "600-1107"
+    },
+    {
+      "file": "T08-inv.pdf",
+      "field": "po_number",
+      "expected": "4500-1108",
+      "got": "6000-108"
+    },
+    {
+      "file": "T09-inv.pdf",
+      "field": "vendor_name",
+      "expected": "Lakeshore Fasteners Ltd.",
+      "got": "LANGONE FASTENERS LTD."
+    },
+    {
+      "file": "T09-inv.pdf",
+      "field": "doc_number",
+      "expected": "LF-77203",
+      "got": "LF-17203"
+    },
+    {
+      "file": "T09-inv.pdf",
+      "field": "po_number",
+      "expected": "4500-1109",
+      "got": "45QU-1109"
+    },
+    {
+      "file": "T10-inv.pdf",
+      "field": "doc_number",
+      "expected": "NIS-24958",
+      "got": "24958"
+    },
+    {
+      "file": "T10-inv.pdf",
+      "field": "po_number",
+      "expected": "4500-1110",
+      "got": "6000-1149"
+    },
+    {
+      "file": "T10-inv.pdf",
+      "field": "line.sku",
+      "expected": "NB-2210",
+      "got": "NB-2240"
+    },
+    {
+      "file": "T10-inv.pdf",
+      "field": "line.sku",
+      "expected": "NB-1007",
+      "got": "NB-9007"
+    }
+  ]
+}

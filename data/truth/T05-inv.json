@@ -1,0 +1,38 @@
+{
+  "file": "T05-inv.pdf",
+  "transaction": "T05",
+  "expected_flags": [
+    "DUPLICATE_INVOICE"
+  ],
+  "trap_note": "Invoice number MRP-0093 was already used on T02",
+  "data": {
+    "doc_type": "invoice",
+    "vendor_name": "Maple Ridge Packaging Co.",
+    "vendor_tax_id": "812345674 RT0001",
+    "doc_number": "MRP-0093",
+    "doc_date": "2026-11-09",
+    "po_number": "4500-1105",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "MR-502",
+        "description": "Corrugated box 18x12x10, bundle of 25",
+        "qty": 40,
+        "uom": "PK",
+        "unit_price": 26.4,
+        "line_total": 1056
+      },
+      {
+        "sku": "MR-720",
+        "description": "Poly mailer 10x13 (case of 500)",
+        "qty": 6,
+        "uom": "CS",
+        "unit_price": 64.5,
+        "line_total": 387
+      }
+    ],
+    "subtotal": 1443,
+    "tax_amount": 187.59,
+    "total": 1630.59
+  }
+}

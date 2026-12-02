@@ -1,0 +1,54 @@
+{
+  "file": "T03-inv.pdf",
+  "transaction": "T03",
+  "expected_flags": [
+    "LINE_MATH"
+  ],
+  "trap_note": "Line 4 billed $309.00; 200 x $1.95 = $390.00 (transposed digits)",
+  "data": {
+    "doc_type": "invoice",
+    "vendor_name": "Lakeshore Fasteners Ltd.",
+    "vendor_tax_id": "736251948 RT0001",
+    "doc_number": "LF-77120",
+    "doc_date": "2026-11-07",
+    "po_number": "4500-1103",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "LF-M8-30",
+        "description": "Hex bolt M8x30 zinc (box of 100)",
+        "qty": 25,
+        "uom": "BX",
+        "unit_price": 14.6,
+        "line_total": 365
+      },
+      {
+        "sku": "LF-M8-N",
+        "description": "Hex nut M8 zinc (box of 100)",
+        "qty": 25,
+        "uom": "BX",
+        "unit_price": 7.8,
+        "line_total": 195
+      },
+      {
+        "sku": "LF-W8",
+        "description": "Flat washer M8 (box of 100)",
+        "qty": 25,
+        "uom": "BX",
+        "unit_price": 5.4,
+        "line_total": 135
+      },
+      {
+        "sku": "LF-AN-12",
+        "description": "Concrete wedge anchor 1/2in",
+        "qty": 200,
+        "uom": "EA",
+        "unit_price": 1.95,
+        "line_total": 309
+      }
+    ],
+    "subtotal": 1004,
+    "tax_amount": 130.52,
+    "total": 1134.52
+  }
+}
